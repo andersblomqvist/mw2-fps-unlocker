@@ -35,6 +35,7 @@
             this.LabelFOVValue = new System.Windows.Forms.Label();
             this.LabelStatusValue = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
+            this.ButtonLaunch = new System.Windows.Forms.Button();
             this.SuspendLayout();
             // 
             // LabelFPS
@@ -93,12 +94,23 @@
             this.label1.TabIndex = 9;
             this.label1.Text = "by branders";
             // 
+            // ButtonLaunch
+            // 
+            this.ButtonLaunch.Location = new System.Drawing.Point(145, 8);
+            this.ButtonLaunch.Name = "ButtonLaunch";
+            this.ButtonLaunch.Size = new System.Drawing.Size(90, 25);
+            this.ButtonLaunch.TabIndex = 10;
+            this.ButtonLaunch.Text = "Launch MW2";
+            this.ButtonLaunch.UseVisualStyleBackColor = true;
+            this.ButtonLaunch.Click += new System.EventHandler(this.ButtonLaunch_Click);
+            // 
             // AppForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.SystemColors.Control;
             this.ClientSize = new System.Drawing.Size(247, 134);
+            this.Controls.Add(this.ButtonLaunch);
             this.Controls.Add(this.label1);
             this.Controls.Add(this.LabelStatusValue);
             this.Controls.Add(this.LabelFOVValue);
@@ -123,5 +135,6 @@
         private Label LabelFOVValue;
         private Label LabelStatusValue;
         private Label label1;
+        private Button ButtonLaunch;
     }
 }

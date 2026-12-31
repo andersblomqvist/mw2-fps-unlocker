@@ -11,6 +11,8 @@ namespace mw2_fps_unlocker
         private const long OFFSET_CG_FOV = 0x809C78;        // float
         private const int DVAR_VALUE_OFFSET = 0x10;
 
+        private const int STEAM_ID = 10190; // 10180 for singleplayer
+
         private MemoryHandler? mem;
         private readonly ProcessHandler proc;
 
@@ -76,6 +78,7 @@ namespace mw2_fps_unlocker
             {
                 LabelStatusValue.Text = "MW2 Started";
                 LabelStatusValue.ForeColor = Color.Green;
+                ButtonLaunch.Enabled = false;
             }));
 
             while (proc.IsRunning())
@@ -92,6 +95,7 @@ namespace mw2_fps_unlocker
             {
                 LabelStatusValue.Text = "Not In-game";
                 LabelStatusValue.ForeColor = Color.RoyalBlue;
+                ButtonLaunch.Enabled = true;
             }));
 
             // Start the Find Process routine so we don't need to restart
@@ -133,6 +137,19 @@ namespace mw2_fps_unlocker
                 return;
 
             mem.WriteFloat(dvar + DVAR_VALUE_OFFSET, trackBarFOV.Value);
+        }
+
+        private void ButtonLaunch_Click(object? sender, EventArgs e)
+        {
+            try
+            {
+                Process.Start(new ProcessStartInfo($"steam://rungameid/{STEAM_ID}") { UseShellExecute = true });
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Failed to launch MW2. Is Steam installed?\n\n{ex.Message}",
+                    "Launch Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         private void TrackBarFPS_Scroll(object? sender, EventArgs e)
